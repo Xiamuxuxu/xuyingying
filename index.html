@@ -63,7 +63,9 @@
             <aside><span data-en="A little further down the river are three things I’ve made.">顺着江水往前，是我做的三件作品。</span></aside>
           </section>
           <section class="ink-zone" inert>
-            <div class="label" data-en="SELECTED WORK">作品</div>
+            <div class="label"><span data-en="SELECTED WORK">作品</span>
+              <button class="archive-link" data-catalog="repos" aria-haspopup="dialog"><span data-en="All repositories">全部仓库</span> <span class="total">05</span> ↗</button>
+            </div>
             <h2 data-en="Three little projects">做过的三件作品</h2>
             <div class="work-list">
               <div>
@@ -111,7 +113,9 @@
             </aside>
           </section>
           <section class="ink-zone" inert>
-            <div class="label" data-en="WRITING">写作</div>
+            <div class="label"><span data-en="WRITING">写作</span>
+              <button class="archive-link" data-catalog="posts" aria-haspopup="dialog"><span data-en="All articles">全部文章</span> <span class="total">02</span> ↗</button>
+            </div>
             <h2 data-en="Xiaomupai">夏目派</h2>
             <p class="column-note" data-en="I write about AI on Xiaomupai, from the tools we can try to the research behind them.">我在「夏目派」写 AI，聊新工具怎么用，也读它们背后的研究。</p>
             <div class="posts">
@@ -501,7 +505,17 @@
       </div>
     </dialog>
 
+    <dialog class="reader" id="archive" aria-labelledby="archive-title">
+      <div class="dialog-head">
+        <strong id="archive-title"></strong>
+        <button autofocus class="dismiss" data-en="Close">关闭</button>
+      </div>
+      <div class="archive-body"></div>
+    </dialog>
     <script src="ink-art.js"></script>
     <script src="ink.js"></script>
+    <script src="catalog.js"></script>
+    <script src="vendor/marked.js"></script>
+    <script src="sync.js"></script>
   </body>
 </html>
