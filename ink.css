@@ -890,39 +890,57 @@ dialog a:hover {
   }
 }
 
-.archive-link {
-  margin-left: auto;
-  font: 14px/1.4 var(--sans);
-  letter-spacing: 0;
-  padding: 9px 0 9px 8px;
-  margin-block: -9px;
-}
-.archive-link .total {font: italic 16px Georgia; margin: 0 5px}
 #archive {background:var(--paper);width:min(810px,96vw);color:var(--ink)}
 #archive .dialog-head {background:var(--paper); overflow-wrap:anywhere}
 .archive-body {padding: 0 clamp(20px,4vw,45px) 40px; overflow-wrap:anywhere}
 .archive-body .prose {padding:18px 0}
 .archive-body pre,.archive-body table {display:block; overflow-x:auto}
-.archive-meta,.archive-actions,.file-list,.archive-body > button {
+.archive-meta,.file-list,.archive-body > button {
   font: 14px/1.65 var(--sans);
   color:var(--gold);
 }
-.archive-meta,.archive-actions {display:flex; align-items:center; gap:16px;flex-wrap:wrap}
+.archive-meta {display:flex; align-items:center; gap:16px;flex-wrap:wrap}
 .archive-meta {justify-content:space-between; padding:18px 0}
 .archive-meta span {color:var(--muted)}
-.archive-row {padding:22px 0;border-top:1px solid var(--rule)}
-.archive-title {font: 600 clamp(19px,2vw,24px)/1.5 var(--serif);text-align:left;overflow-wrap:anywhere}
-.archive-row small {font-size:13px}
-.archive-row p {margin-top:12px;line-height:1.65}
-.archive-actions {margin-top:10px}
-.archive-actions > *,.archive-meta > * {padding:5px 0}
 .file-list {margin:15px 0;color:var(--ink)}
 .file-list a {display:block;padding:11px 0;border-top:1px solid var(--rule)}
 @media (max-width: 740px) {
   #archive {width:100vw}
-  .archive-link {font-size:12px}
-  .archive-link .total {font-size:13px;margin:0 1px}
-  .label:has(.archive-link) {letter-spacing:.1em;gap:6px}
-  .label:has(.archive-link):before {width:14px}
+ }
+.ink-zone.collection {
+  display:flex;
+  flex-direction:column;
+  max-height:88%;
 }
-.post-title {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.collection > :not(.work-list, .posts) { flex:none }
+.collection .total {font:italic 15px Georgia;letter-spacing:0}
+.collection :is(.work-list,.posts) {
+  min-height:0;
+  overflow:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rule) transparent;
+  overscroll-behavior:contain;
+  overflow-anchor:none;
+  touch-action:pan-y;
+}
+.collection :is(a,button) {overflow-wrap:anywhere}
+.collection .work-list > div > :first-child {min-width:0}
+.collection small {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.collection .post-title {flex:1;min-width:0}
+.collection .post time {display:block;color:var(--muted);font:13px Georgia;margin-bottom:5px}
+.collection .post {line-height:1.45;padding-block:.72em}
+.collection aside {margin-top:clamp(10px,2vh,22px)}
+.collection .work-list > div > * {padding-block:clamp(8px,1.3vh,15px)}
+@media(max-height:760px),(max-width:970px) {
+  .collection aside {display:none}
+  .collection .label {margin-bottom:12px}
+  .collection :is(.work-list,.posts){margin-top:14px}
+}
+@media(max-height:690px),(max-width:740px) {
+  .collection .column-note {display:none}
+  .collection .post {font-size:16px}
+  .collection .work-list > div {font-size:18px}
+  .collection .work-list > div > * {padding-block:8px}
+  .collection small{font-size:13px;margin-top:3px}
+}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f8f5ee" />
     <title>墨里有星河 · xuyingying</title>
-    <link rel="stylesheet" href="ink.css" />
+    <link rel="stylesheet" href="ink.css?v=direct-1" />
   </head>
   <body>
     <svg class="paper-grain" aria-hidden="true">
@@ -60,85 +60,19 @@
             <p data-en="Could you walk into a pet album? That’s the idea behind Aowu, a little room for photographs and memories.">
               比如，宠物相册能不能走进去？在 Aowu 里，我把一页页日记放进了一间小屋，你可以走进去，慢慢翻看。
             </p>
-            <aside><span data-en="A little further down the river are three things I’ve made.">顺着江水往前，是我做的三件作品。</span></aside>
+            <aside><span data-en="A little further down the river, you’ll find my projects.">顺着江水往前，看看我做的作品。</span></aside>
           </section>
-          <section class="ink-zone" inert>
-            <div class="label"><span data-en="SELECTED WORK">作品</span>
-              <button class="archive-link" data-catalog="repos" aria-haspopup="dialog"><span data-en="All repositories">全部仓库</span> <span class="total">05</span> ↗</button>
-            </div>
-            <h2 data-en="Three little projects">做过的三件作品</h2>
-            <div class="work-list">
-              <div>
-                <button data-open="pet" aria-haspopup="dialog">
-                  Natsume Desktop Pet
-                  <small data-en="A desktop pet for Mac · Five winter scenes"
-                    >住在 Mac 桌面上的小伙伴，陪你过冬</small
-                  ></button
-                ><a
-                  href="https://github.com/Xiamuxuxu/natsume-desktop-pet"
-                  aria-label="Natsume Desktop Pet GitHub"
-                  target="_blank"
-                  rel="noopener"
-                  >↗</a
-                >
-              </div>
-              <div>
-                <a href="https://scene-studio-ashen.vercel.app/" target="_blank" rel="noopener"
-                  >Scene Studio
-                  <small data-en="From one photo to many scenes">从一张商品照，生成一组不同场景的主图</small></a
-                ><a
-                  href="https://github.com/Xiamuxuxu/scene-studio"
-                  aria-label="Scene Studio GitHub"
-                  target="_blank"
-                  rel="noopener"
-                  >↗</a
-                >
-              </div>
-              <div>
-                <a href="https://xiamuxuxu.github.io/aowu-pet-proposal/" target="_blank" rel="noopener"
-                  >Aowu <small data-en="A pet journal with a 3D room">把宠物日记变成一间可以走进去的小屋</small></a
-                ><a
-                  href="https://github.com/Xiamuxuxu/aowu-pet-proposal"
-                  aria-label="Aowu GitHub"
-                  target="_blank"
-                  rel="noopener"
-                  >↗</a
-                >
-              </div>
-            </div>
-            <aside>
-              <span data-en="Try the names. The arrows take you to the code."
-                >点名字看作品，点箭头看源码。</span
-              >
-            </aside>
+          <section class="ink-zone collection" inert>
+            <div class="label"><span data-en="PROJECTS">作品</span><span class="total"></span></div>
+            <h2 data-en="Things I’ve made">我的作品</h2>
+            <div class="work-list" tabindex="0" role="region" aria-label="作品"></div>
+            <aside><span data-en="Try the names. The arrows take you to the code.">点名字看作品，点箭头看源码。</span></aside>
           </section>
-          <section class="ink-zone" inert>
-            <div class="label"><span data-en="WRITING">写作</span>
-              <button class="archive-link" data-catalog="posts" aria-haspopup="dialog"><span data-en="All articles">全部文章</span> <span class="total">02</span> ↗</button>
-            </div>
+          <section class="ink-zone collection" inert>
+            <div class="label"><span data-en="WRITING">写作</span><span class="total"></span></div>
             <h2 data-en="Xiaomupai">夏目派</h2>
-            <p class="column-note" data-en="I write about AI on Xiaomupai, from the tools we can try to the research behind them.">我在「夏目派」写 AI，聊新工具怎么用，也读它们背后的研究。</p>
-            <div class="posts">
-              <button class="post" type="button" data-open="martel" aria-haspopup="dialog">
-                <span
-                  class="post-title"
-                  data-en="From a snowy photo to a 3D street"
-                  >从一张雪村照片走进 3D 街区</span
-                >
-              </button>
-              <button class="post" type="button" data-open="ada" aria-haspopup="dialog">
-                <span
-                  class="post-title"
-                  data-en="Who gets to use GPT-Ada first?"
-                  >GPT-Ada，谁能先用上？</span
-                >
-              </button>
-            </div>
-            <aside>
-              <span data-en="Pick a story and read it here."
-                >选一篇，就在这里读。</span
-              >
-            </aside>
+            <p class="column-note" data-en="Notes on AI tools and the research behind them.">我在「夏目派」写 AI，聊好用的工具，也读背后的研究。</p>
+            <div class="posts" tabindex="0" role="region" aria-label="文章"></div>
           </section>
           <section class="ink-zone" inert>
             <div class="label" data-en="CONTACT">联系</div>
@@ -513,9 +447,9 @@
       <div class="archive-body"></div>
     </dialog>
     <script src="ink-art.js"></script>
-    <script src="ink.js"></script>
-    <script src="catalog.js"></script>
+    <script src="ink.js?v=direct-1"></script>
+    <script src="catalog.js?v=direct-1"></script>
     <script src="vendor/marked.js"></script>
-    <script src="sync.js"></script>
+    <script src="sync.js?v=direct-1"></script>
   </body>
 </html>

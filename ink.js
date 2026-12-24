@@ -117,6 +117,10 @@ function layout() {
   for (const row of [...rows, ...copies]) row.style.minHeight = "";
   const heights = rows.map((row, i) => Math.max(row.offsetHeight, copies[i].offsetHeight));
   rows.forEach((row, i) => (row.style.minHeight = copies[i].style.minHeight = heights[i] + "px"));
+  for (const selector of [".work-list", ".posts"]) {
+    const list = page.querySelector(selector), twin = mirror.querySelector(selector);
+    twin.scrollTop = list.scrollTop;
+  }
   const art = portal.getBoundingClientRect();
   home.x = art.left + art.width / 2;
   home.y = art.top + art.height / 2;
@@ -314,7 +318,10 @@ letters.addEventListener("pointerenter", () => {
 letters.addEventListener("pointerdown", reveal);
 
 // Keep all fractional deltas, including trackpad momentum. Navigation alone targets marks.
-function canRead(dir) {
+function canRead(dir, targetNode) {
+  const list = targetNode?.closest?.(".work-list,.posts");
+  if (list && list.scrollHeight > list.clientHeight + 1 &&
+      (dir > 0 ? list.scrollTop + list.clientHeight < list.scrollHeight - 1 : list.scrollTop > 1)) return true;
   if ($("dialog[open]")) return true;
   const range = document.documentElement.scrollHeight - innerHeight;
   return range > 2 && (dir > 0 ? scrollY < range - 2 : scrollY > 2);
@@ -327,7 +334,7 @@ function nudge(delta) {
 window.addEventListener(
   "wheel",
   (e) => {
-    if (e.ctrlKey || e.metaKey || canRead(e.deltaY) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (e.ctrlKey || e.metaKey || canRead(e.deltaY, e.target) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     nudge(
       (e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)) /
@@ -355,7 +362,7 @@ window.addEventListener(
     const p = e.touches[0],
       dy = finger.y - p.clientY;
     if (!finger.started && (Math.abs(dy) < 4 || Math.abs(dy) < Math.abs(p.clientX - finger.x))) return;
-    if (canRead(dy)) {
+    if (canRead(dy, e.target)) {
       finger.y = p.clientY;
       return;
     }
@@ -372,7 +379,7 @@ window.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || $("dialog[open]")) return;
   const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
   if (e.key in keys) {
-    if (canRead(keys[e.key])) return;
+    if (canRead(keys[e.key], e.target)) return;
     e.preventDefault();
     nudge(keys[e.key] * 0.09);
   } else if (["Home", "End", "PageDown", "PageUp", "+", "-"].includes(e.key)) {

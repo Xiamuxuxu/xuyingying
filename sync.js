@@ -50,7 +50,7 @@
     const result = [];
     for (let i = 1; ; i++) {
       const batch = await load(
-        api + "users/" + owner + "/repos?type=owner&sort=pushed&per_page=100&page=" + i,
+        api + "users/" + owner + "/repos?type=owner&sort=created&direction=desc&per_page=100&page=" + i,
       );
       if (!Array.isArray(batch)) throw Error("Invalid repository list");
       result.push(
@@ -84,9 +84,13 @@
             !!id &&
             original?.sha === f.sha &&
             JSON.stringify(members(tree)) === JSON.stringify(members(publishedCatalog.profile)),
-          title: id
-            ? $("#" + id + "-name").textContent.trim()
-            : file.replace(/^\d{4}-\d\d-\d\d[-_ ]?/, "").replace(/[-_]+/g, " "),
+          external: original?.sha === f.sha ? original?.external : null,
+          title:
+            original?.sha === f.sha && original?.title
+              ? original.title
+              : id
+                ? $("#" + id + "-name").textContent.trim()
+                : file.replace(/^\d{4}-\d\d-\d\d[-_ ]?/, "").replace(/[-_]+/g, " "),
           url: profile + "/blob/" + tree.sha + "/" + encode(f.path),
           source: raw + tree.sha + "/" + encode(f.path),
         };
@@ -105,14 +109,11 @@
     return articles.get(post.source);
   }
   const data = { repos: publishedCatalog.repos, posts: posts(publishedCatalog.profile) };
-  const state = { repos: "pending", posts: "pending" };
-  let view = "",
-    request = 0,
-    checked = 0;
-  function open(title, key) {
+  let request = 0;
+  function open(title) {
     clearPeek();
     target = depth;
-    view = key;
+
     request++;
     $("#archive-title").textContent = title;
     body.replaceChildren();
@@ -120,54 +121,11 @@
     dialog.scrollTop = 0;
     return request;
   }
-  function listing(key) {
-    const isWork = key === "repos";
-    const title = isWork
-      ? tr("全部公开仓库", "Public repositories")
-      : tr("夏目派 · 全部文章", "Xiaomupai · All articles");
-    open(title + "  /  " + data[key].length, key);
-    const source = isWork ? home + "?tab=repositories" : profile + "/tree/HEAD/articles";
-    const meta = el("div", null, "archive-meta");
-    meta.append(link("GitHub ↗", source));
-    if (state[key] === "pending") meta.append(el("span", tr("正在更新…", "Updating…")));
-    if (state[key] === "offline")
-      meta.append(button(tr("暂用已发布版本 · 重试", "Saved edition · Retry"), () => sync(true)));
-    body.append(meta);
-    for (const item of data[key]) {
-      const row = el("div", null, "archive-row");
-      if (isWork) {
-        const url = home + "/" + encodeURIComponent(item.name);
-        const title = button(item.name, () => files(item, url));
-        title.className = "archive-title";
-        const detail = el(
-          "small",
-          [item.language, item.pushed_at?.slice(0, 10)].filter(Boolean).join("  ·  "),
-        );
-        row.append(title, detail);
-        if (item.description) row.append(el("p", item.description));
-        const actions = el("div", null, "archive-actions");
-        actions.append(
-          button(tr("浏览文件", "Files"), () => files(item, url)),
-          link(tr("源码 ↗", "Code ↗"), url),
-        );
-        const demo =
-          item.homepage || (item.has_pages ? "https://xiamuxuxu.github.io/" + item.name + "/" : "");
-        if (/^https:\/\//i.test(demo) && item.name !== "xuyingying")
-          actions.append(link(tr("访问网站 ↗", "Visit ↗"), demo));
-        row.append(actions);
-      } else {
-        const title = button(item.title, () => story(item, true));
-        title.className = "archive-title";
-        row.append(title, el("small", item.date || "Markdown"));
-      }
-      body.append(row);
-    }
-  }
   async function files(repo, url) {
-    const ticket = open(repo.name, "files");
+    const ticket = open(repo.name);
     const meta = el("div", null, "archive-meta");
     meta.append(
-      button(tr("← 全部仓库", "← All repositories"), () => listing("repos")),
+      button(tr("← 返回作品", "← Projects"), () => dialog.close()),
       link("GitHub ↗", url),
     );
     const status = el("p", tr("正在读取文件…", "Loading files…"));
@@ -245,11 +203,11 @@
     copy(tpl.content, article);
     return article;
   }
-  async function story(post, back) {
-    const ticket = open("夏目派", "story");
+  async function story(post) {
+    const ticket = open("夏目派");
     const meta = el("div", null, "archive-meta");
     meta.append(
-      button(tr("← 全部文章", "← All articles"), () => listing("posts")),
+      button(tr("← 返回写作", "← Writing"), () => dialog.close()),
       link("GitHub ↗", post.url),
     );
     body.append(meta);
@@ -269,90 +227,165 @@
       }
     }
     const finish = body.querySelector(".finish button");
-    if (finish) finish.onclick = () => (back ? listing("posts") : dialog.close());
+    if (finish) finish.onclick = () => dialog.close();
   }
-  // Keep two reading slots on the canvas. Long archives scroll inside the dialog.
-  const slots = [...page.querySelectorAll(".posts .post")];
-  const copies = [...mirror.querySelectorAll(".posts .post")];
-  function headlines() {
-    slots.forEach((btn, i) => {
-      const post = data.posts[i];
-      for (const row of [btn, copies[i]]) {
-        row.style.display = post ? "" : "none";
-        if (!post) continue;
-        const title = row.querySelector(".post-title");
-        const initial = post.original && slots.find((b) => b.dataset.open === post.id);
-        if (initial) {
-          const source = initial.querySelector(".post-title");
-          title.textContent = (row === btn ? en : !en) ? source.dataset.en : source.dataset.zh;
-        } else title.textContent = post.title;
-      }
+  const details = new Map([
+    [
+      "agent-token-ledger",
+      [
+        "Agent Token Ledger",
+        "在本地看各款 AI 编程工具的用量、缓存命中和费用",
+        "Track token usage, cache reuse and API costs locally",
+      ],
+    ],
+    [
+      "natsume-desktop-pet",
+      [
+        "Natsume Desktop Pet",
+        "住在 Mac 桌面上的小伙伴，陪你过冬",
+        "A desktop pet for Mac · Five winter scenes",
+      ],
+    ],
+    [
+      "scene-studio",
+      ["Scene Studio", "从一张商品照，生成一组不同场景的主图", "From one photo to many scenes"],
+    ],
+    ["aowu-pet-proposal", ["Aowu", "把宠物日记变成一间可以走进去的小屋", "A pet journal with a 3D room"]],
+  ]);
+  function projectRow(repo, english) {
+    const row = el("div");
+    const url = home + "/" + encodeURIComponent(repo.name);
+    const [title, zh, eng] = details.get(repo.name) || [repo.name, repo.description, repo.description];
+    const demo = repo.homepage || (repo.has_pages ? "https://xiamuxuxu.github.io/" + repo.name + "/" : "");
+    let main;
+    if (repo.name === "natsume-desktop-pet")
+      main = button(title, () => {
+        clearPeek();
+        target = depth;
+        $("#pet").showModal();
+        $("#pet .film").scrollLeft = 0;
+        $("#pet").scrollTop = 0;
+      });
+    else if (repo.name === "agent-token-ledger") main = link(title, url + "/blob/main/docs/dashboard.png");
+    else if (/^https:\/\//i.test(demo)) main = link(title, demo);
+    else main = button(title, () => files(repo, url));
+    main.append(el("small", (english ? eng : zh) || repo.language || repo.name));
+    const source = link("↗", url);
+    source.setAttribute("aria-label", title + " · GitHub");
+    row.append(main, source);
+    return row;
+  }
+  function postRow(post, english) {
+    const short = {
+      martel: ["从一张雪村照片走进 3D 街区", "From a snowy photo to a 3D street"],
+      ada: ["GPT-Ada，谁能先用上？", "Who gets to use GPT-Ada first?"],
+    };
+    const title = post.original ? short[post.id][Number(english)] : post.title;
+    const row = post.external
+      ? link("", post.external)
+      : button("", () => {
+          if (!post.original) return story(post);
+          clearPeek();
+          target = depth;
+          const reader = document.getElementById(post.id);
+          reader.showModal();
+          reader.scrollTop = 0;
+        });
+    row.className = "post";
+    const text = el("span", null, "post-title");
+    if (post.date) text.append(el("time", post.date));
+    text.append(title);
+    row.append(text);
+    return row;
+  }
+  const lists = { repos: ".work-list", posts: ".posts" };
+  for (const selector of Object.values(lists)) {
+    const list = page.querySelector(selector),
+      twin = mirror.querySelector(selector);
+    list.addEventListener(
+      "scroll",
+      () => {
+        twin.scrollTop = list.scrollTop;
+      },
+      { passive: true },
+    );
+  }
+  function renderList(key) {
+    const list = page.querySelector(lists[key]),
+      twin = mirror.querySelector(lists[key]);
+    const repos = key === "repos";
+    const items = repos
+      ? data.repos
+          .filter((r) => ![owner, "xuyingying"].includes(r.name))
+          .sort((a, b) =>
+            (b.created_at || b.pushed_at || "").localeCompare(a.created_at || a.pushed_at || ""),
+          )
+      : data.posts;
+    const build = repos ? projectRow : postRow;
+    const top = list.scrollTop;
+    const focused = [...list.querySelectorAll("a,button")].indexOf(document.activeElement);
+    for (const [box, english] of [
+      [list, en],
+      [twin, !en],
+    ]) {
+      box.closest(".collection").querySelector(".total").textContent = String(items.length).padStart(2, "0");
+      box.replaceChildren(...items.map((item) => build(item, english)));
+      box.setAttribute("aria-label", repos ? (english ? "Projects" : "作品") : english ? "Writing" : "文章");
+    }
+    const twins = twin.querySelectorAll("button,a");
+    list.querySelectorAll("button,a").forEach((link, i) => {
+      link.onpointerenter = () => twins[i].classList.add("hovered");
+      link.onpointerleave = () => twins[i].classList.remove("hovered");
+      if (i === focused) link.focus({ preventScroll: true });
     });
     layout();
+    twin.scrollTop = list.scrollTop = top;
   }
-  $("#language").addEventListener("click", headlines);
-  function refresh(key) {
-    if (key === "posts" && state[key] !== "pending") headlines();
-    all('[data-catalog="' + key + '"] .total').forEach(
-      (n) => (n.textContent = String(data[key].length).padStart(2, "0")),
-    );
-    if (view === key && dialog.open) listing(key);
+  function renderAll() {
+    renderList("repos");
+    renderList("posts");
+  }
+  $("#language").addEventListener("click", renderAll);
+  dialog.addEventListener("close", () => {
+    request++;
+    body.replaceChildren();
+  });
+  let checked = 0;
+  async function update(key, source) {
+    try {
+      const items = await source();
+      data[key] = items;
+      renderList(key);
+      if (key !== "posts") return;
+      // Resolve headings in small batches, leaving the complete list available immediately.
+      const queue = items.filter((post) => !post.original && !post.external);
+      while (queue.length && data.posts === items) {
+        await Promise.allSettled(
+          queue.splice(0, 4).map(async (post) => {
+            const md = await read(post);
+            const heading = md.match(/^#\s+(.+)$/m)?.[1];
+            if (heading) post.title = heading;
+            const external = md
+              .trim()
+              .match(/^#[^\n]+\s+\[[^\]]+\]\((https:\/\/mp\.weixin\.qq\.com\/s\/[\w-]+)\)$/);
+            if (external) post.external = external[1];
+          }),
+        );
+        if (data.posts === items) renderList("posts");
+      }
+    } catch {
+      // Leave the last successful list in place during an outage.
+    }
   }
   function sync(force = false) {
     if (!force && Date.now() - checked < 290000) return;
     checked = Date.now();
-    async function update(key, source) {
-      state[key] = "pending";
-      refresh(key);
-      try {
-        data[key] = await source();
-        state[key] = "ready";
-      } catch {
-        state[key] = "offline";
-      }
-      refresh(key);
-    }
     update("repos", projects);
-    update("posts", async () => {
-      const list = posts(await load(api + "repos/" + owner + "/" + owner + "/git/trees/main?recursive=1"));
-      for (const post of list.filter((p) => !p.original).slice(0, 12)) {
-        read(post)
-          .then((md) => {
-            const title = md.match(/^#\s+(.+)$/m)?.[1];
-            if (!title) return;
-            post.title = title;
-            if (data.posts.slice(0, 2).includes(post)) headlines();
-            if (dialog.open && view === "posts") {
-              const i = data.posts.indexOf(post);
-              if (i >= 0) body.querySelectorAll(".archive-title")[i].textContent = title;
-            }
-          })
-          .catch(() => {});
-      }
-      return list;
-    });
+    update("posts", async () =>
+      posts(await load(api + "repos/" + owner + "/" + owner + "/git/trees/main?recursive=1")),
+    );
   }
-  page.querySelectorAll("[data-catalog]").forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        sync();
-        listing(btn.dataset.catalog);
-      }),
-  );
-  const originals = Object.fromEntries(slots.map((b) => [b.dataset.open, b.onclick]));
-  slots.forEach((btn, i) => {
-    btn.onclick = () => {
-      const post = data.posts[i];
-      if (!post) listing("posts");
-      else if (post.original && originals[post.id]) originals[post.id]();
-      else story(post, false);
-    };
-  });
-  dialog.addEventListener("close", () => {
-    view = "";
-    request++;
-    body.replaceChildren();
-  });
+  renderAll();
   window.addEventListener("online", () => sync(true));
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) sync();
