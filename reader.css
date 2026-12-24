@@ -1,0 +1,153 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0c1828a8;
+  backdrop-filter: blur(8px);
+}
+.reader {
+  width: min(920px, 96vw);
+  height: 94dvh;
+  scrollbar-width: thin;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 58px;
+  background: #fffffff7;
+  border-bottom: 1px solid #dbdee1;
+  padding: 6px clamp(18px, 4vw, 45px);
+  z-index: 1;
+}
+.dialog-head strong {
+  font-size: 17px;
+}
+.dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  gap: 9px;
+  font-size: 15px;
+}
+.dismiss:after {
+  content: "×";
+  font: 25px/1 Arial;
+}
+.dismiss:hover {
+  color: #a54c1c;
+}
+.prose {
+  margin: auto;
+  max-width: 770px;
+  padding: clamp(28px, 4vw, 58px) clamp(22px, 4vw, 40px) 64px;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  line-height: 1.95;
+}
+.prose h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.prose .byline {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 20px 0 32px;
+  border-bottom: 1px solid #e0e4e9;
+  padding-bottom: 24px;
+}
+.prose h3 {
+  font-size: 1.37em;
+  line-height: 1.55;
+  margin: 1.8em 0 0.75em;
+}
+.prose h4 {
+  font-size: 1.1em;
+  margin: 1.6em 0 0.5em;
+}
+.prose p {
+  margin-block: 1.05em;
+}
+.prose blockquote {
+  margin: 1.7em 0;
+  background: #faf6f2;
+  border-left: 3px solid var(--gold);
+  padding: 14px 22px;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #bf7c56;
+}
+.prose img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 24px auto;
+}
+.prose .finish {
+  margin-top: 2em;
+  border-top: 1px solid #d7dbe0;
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+}
+#pet {
+  width: min(1300px, 96vw);
+  max-height: 96dvh;
+}
+#pet p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 20px clamp(18px, 4vw, 45px);
+}
+#pet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#pet .film {
+  overflow-x: auto;
+  overscroll-behavior: contain;
+}
+#pet .hint {
+  display: none;
+}
+
+@media (max-width: 740px) {
+  .reader {
+    width: 100vw;
+    height: 100dvh;
+  }
+  .prose {
+    font-size: 17px;
+  }
+  .prose .finish {
+    flex-wrap: wrap;
+  }
+  #pet .film img {
+    width: max(100%, 800px);
+  }
+  #pet .hint {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+  }
+}

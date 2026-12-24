@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f5ee" />
+    <title>墨里有星河 · xuyingying</title>
+    <link rel="stylesheet" href="ink.css" />
+  </head>
+  <body>
+    <svg class="paper-grain" aria-hidden="true">
+      <filter id="paperGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paperGrain)" />
+    </svg>
+
+    <canvas id="print" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="page">
+      <header>
+        <a class="signature" href="#paper" aria-label="xuyingying">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.6">
+              <path id="ray" d="M20 1v38M1 20h38M6.6 6.6l26.8 26.8m-26.8 0L33.4 6.6" />
+              <use href="#ray" transform="rotate(22.5 20 20)" />
+            </g>
+          </svg>
+          xuyingying
+        </a>
+        <nav aria-label="导航">
+          <a href="#ink" data-en="About">关于</a><a href="#fibers" data-en="Work">作品</a
+          ><a href="#stars" data-en="Writing">写作</a><a href="#core" data-en="Contact">联系</a>
+          <a href="https://github.com/Xiamuxuxu" target="_blank" rel="noopener" class="github">GitHub ↗</a>
+          <button id="language" aria-label="Switch to English">EN</button>
+        </nav>
+      </header>
+      <main>
+        <div class="letters" id="letters" aria-live="polite">
+          <section class="ink-zone active">
+            <div class="label" data-en="A LETTER TO YOU">致来访者</div>
+            <h1 data-en="Hi, I’m xuyingying">你好，我是夏目</h1>
+            <p data-en="I build small tools with AI and write about what I find along the way.">
+              我用 AI 做些日常用得上的小工具，<br />也在「夏目派」写下沿途的发现。
+            </p>
+            <aside>
+              <span data-en="A universe in a drop of ink.">这滴墨里，藏着一个小宇宙。</span
+              ><svg viewBox="0 0 92 38" fill="none" aria-hidden="true">
+                <path d="M3 24Q38 42 78 9M65 9l16-3-5 15" />
+              </svg>
+            </aside>
+          </section>
+          <section class="ink-zone" inert>
+            <div class="label" data-en="ABOUT ME">关于我</div>
+            <h2 data-en="Where my ideas start">从一个小问题开始</h2>
+            <p data-en="I’m xuyingying. I build small tools with AI. My favorite ideas start with a question that comes up in everyday life.">
+              我是夏目，喜欢用 AI 做小工具。灵感常常来自生活里一个具体的问题。
+            </p>
+            <p data-en="Could you walk into a pet album? That’s the idea behind Aowu, a little room for photographs and memories.">
+              比如，宠物相册能不能走进去？在 Aowu 里，我把一页页日记放进了一间小屋，你可以走进去，慢慢翻看。
+            </p>
+            <aside><span data-en="A little further down the river are three things I’ve made.">顺着江水往前，是我做的三件作品。</span></aside>
+          </section>
+          <section class="ink-zone" inert>
+            <div class="label" data-en="SELECTED WORK">作品</div>
+            <h2 data-en="Three little projects">做过的三件作品</h2>
+            <div class="work-list">
+              <div>
+                <button data-open="pet" aria-haspopup="dialog">
+                  Natsume Desktop Pet
+                  <small data-en="A desktop pet for Mac · Five winter scenes"
+                    >住在 Mac 桌面上的小伙伴，陪你过冬</small
+                  ></button
+                ><a
+                  href="https://github.com/Xiamuxuxu/natsume-desktop-pet"
+                  aria-label="Natsume Desktop Pet GitHub"
+                  target="_blank"
+                  rel="noopener"
+                  >↗</a
+                >
+              </div>
+              <div>
+                <a href="https://scene-studio-ashen.vercel.app/" target="_blank" rel="noopener"
+                  >Scene Studio
+                  <small data-en="From one photo to many scenes">从一张商品照，生成一组不同场景的主图</small></a
+                ><a
+                  href="https://github.com/Xiamuxuxu/scene-studio"
+                  aria-label="Scene Studio GitHub"
+                  target="_blank"
+                  rel="noopener"
+                  >↗</a
+                >
+              </div>
+              <div>
+                <a href="https://xiamuxuxu.github.io/aowu-pet-proposal/" target="_blank" rel="noopener"
+                  >Aowu <small data-en="A pet journal with a 3D room">把宠物日记变成一间可以走进去的小屋</small></a
+                ><a
+                  href="https://github.com/Xiamuxuxu/aowu-pet-proposal"
+                  aria-label="Aowu GitHub"
+                  target="_blank"
+                  rel="noopener"
+                  >↗</a
+                >
+              </div>
+            </div>
+            <aside>
+              <span data-en="Try the names. The arrows take you to the code."
+                >点名字看作品，点箭头看源码。</span
+              >
+            </aside>
+          </section>
+          <section class="ink-zone" inert>
+            <div class="label" data-en="WRITING">写作</div>
+            <h2 data-en="Xiaomupai">夏目派</h2>
+            <p class="column-note" data-en="I write about AI on Xiaomupai, from the tools we can try to the research behind them.">我在「夏目派」写 AI，聊新工具怎么用，也读它们背后的研究。</p>
+            <div class="posts">
+              <button class="post" type="button" data-open="martel" aria-haspopup="dialog">
+                <span
+                  class="post-title"
+                  data-en="From a snowy photo to a 3D street"
+                  >从一张雪村照片走进 3D 街区</span
+                >
+              </button>
+              <button class="post" type="button" data-open="ada" aria-haspopup="dialog">
+                <span
+                  class="post-title"
+                  data-en="Who gets to use GPT-Ada first?"
+                  >GPT-Ada，谁能先用上？</span
+                >
+              </button>
+            </div>
+            <aside>
+              <span data-en="Pick a story and read it here."
+                >选一篇，就在这里读。</span
+              >
+            </aside>
+          </section>
+          <section class="ink-zone" inert>
+            <div class="label" data-en="CONTACT">联系</div>
+            <h2 data-en="Write back to me.">见字如面</h2>
+            <p data-en="Thanks for coming all this way. What are you working on these days?">
+              谢谢你一路读到这里。<br />最近在做什么有趣的事？写封信聊聊吧。
+            </p>
+            <div class="contact">
+              <a href="mailto:carry466086@gmail.com">carry466086@gmail.com</a
+              ><button id="copy" data-en="Copy">复制</button>
+            </div>
+            <a class="external" target="_blank" rel="noopener" href="https://github.com/Xiamuxuxu"
+              >GitHub · xuyingying ↗</a
+            >
+            <aside>
+              <span data-en="Beyond the light, the mountains begin again.">再往前，又会遇见来时的山。</span>
+            </aside>
+          </section>
+        </div>
+        <button class="portal" aria-label="放大墨迹"></button>
+      </main>
+      <footer>
+        <div class="measure">
+          <span id="scale">1×</span><span id="material">纸面</span>
+        </div>
+        <div class="controls">
+          <button id="less" aria-label="缩小" disabled>−</button>
+          <div class="rail">
+            <div class="ticks"></div>
+            <div class="track"><i></i></div>
+            <a href="#paper" aria-label="纸面" aria-current="step"></a><a href="#ink" aria-label="江上"></a
+            ><a href="#fibers" aria-label="纸鹤"></a><a href="#stars" aria-label="星河"></a
+            ><a href="#core" aria-label="灯火"></a>
+          </div>
+          <button id="more" aria-label="放大">+</button>
+        </div>
+        <button class="zoom-hint">
+          <span id="prompt">滚动探索</span
+          ><svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 3v16m-6-6 6 6 6-6" /></svg>
+        </button>
+      </footer>
+    </div>
+    <dialog id="pet" aria-labelledby="pet-name">
+      <div class="dialog-head">
+        <strong id="pet-name" data-en="Natsume · Winter">夏目桌宠 · 冬季</strong
+        ><button autofocus class="dismiss" data-en="Close">关闭</button>
+      </div>
+      <div class="film">
+        <img
+          src="assets/winter.png"
+          loading="lazy"
+          width="1640"
+          height="468"
+          alt="夏目和猫咪老师的五个冬季场景"
+        />
+      </div>
+      <p class="hint" data-en="Swipe sideways to see all five scenes.">左右滑动查看五个场景。</p>
+      <p
+        data-en="Natsume and Nyanko-sensei bundle up for winter, build a snow cat and give a scarf to a little snow spirit. Click Natsume on your Mac to change outfits, or click Nyanko-sensei to pet him."
+      >
+        到了冬天，夏目和猫咪老师会一起堆雪猫，还会给小雪灵围上围巾。在 Mac
+        桌面上点夏目可以换装，点猫咪老师可以摸摸它。
+      </p>
+    </dialog>
+    <dialog class="reader" id="martel" aria-labelledby="martel-name">
+      <div class="dialog-head">
+        <strong>夏目派</strong><button autofocus class="dismiss" data-en="Close">关闭</button>
+      </div>
+      <div class="prose" lang="zh-CN">
+        <h2 id="martel-name">传一张雪村照片就能生成 3D 街区，World Labs 这项新研究看完让人眼前一亮</h2>
+        <p class="byline">
+          <strong>夏目派</strong> · 2026 年 12 月 23 日 ·
+          <a
+            href="https://mp.weixin.qq.com/s/1Cb5HJfuAxZ3UnvTeKnHrw"
+            target="_blank"
+            rel="noopener noreferrer"
+            >微信原文</a
+          >
+          · <a download="world-labs-martel.pdf" href="assets/world-labs-martel.pdf">下载 PDF</a>
+        </p>
+        <p>说实话，在看到今天这条新闻之前，我对空间智能这个领域并不算了解。</p>
+        <p>
+          但看到李飞飞创立的 <strong>World Labs</strong
+          > 刚刚公开的 <strong>Martel</strong> 研究，介绍里说它能<strong
+            >靠一张普通照片直接生成一个持久存在的 3D 世界</strong
+          >，看完之后确实很兴奋。
+        </p>
+        <p>
+          前阵子看 <strong>GPT-6.3 Astra</strong> 做 3D 建模和 3D
+          重建的时候，我就已经惊讶过一次。当时它已经能把一张参考图变成带独立命名部件、能拆开修改的 3D
+          物体，也有人拿它配合多角度视频跑出高精度的 3D 重建流程。今天 World Labs 放出来的
+          Martel，相当于直接从生成单个物体，跨到了<strong>生成一整片真实尺度的 3D 世界</strong>。
+        </p>
+        <p>
+          我专门去翻了官方原文和演示，先把官方这段 1 分 22
+          秒的实机视频放这儿，大家先直观感受一下，下面我再用通俗的话聊聊它到底厉害在哪里。
+        </p>
+        <a href="https://mp.weixin.qq.com/s/1Cb5HJfuAxZ3UnvTeKnHrw" target="_blank" rel="noopener noreferrer"
+          ><img
+            src="assets/martel-demo.jpg"
+            loading="lazy"
+            width="1060"
+            height="597"
+            alt="Martel 实机演示视频封面"
+        /></a>
+        <p>
+          <a
+            href="https://mp.weixin.qq.com/s/1Cb5HJfuAxZ3UnvTeKnHrw"
+            target="_blank"
+            rel="noopener noreferrer"
+            >在微信原文中观看实机演示</a
+          >
+        </p>
+        <h3>一、1 分钟生成 10 米实景，它和以前的 AI 有什么区别？</h3>
+        <p>一提到单图生成 3D，大家很容易联想到现在的图生视频，或者把不同角度的 AI 画面拼在一起。</p>
+        <p>
+          其实连 World Labs 自己的上一代模型 Atlas，以前也是靠在不同机位生成画面、再拼成 3D
+          的。这种做法有一个明显的短板，遇到树叶后面、桌子底下这种被遮挡的地方，AI
+          得额外生成大量视角才能勉强补全。
+        </p>
+        <p>
+          Martel 换了一个更彻底的思路，<strong>它不再先画平面图去拼接，而是直接在三维空间里搭建结构。</strong>
+        </p>
+        <p>
+          打个比方，就像搭乐高。它先用一个个叫体素的三维小方块，搭出真实尺度的空间骨架，再往上面长出外观和细节。因为你看到的每个角度都来自同一个底层
+          3D 场景，<strong
+            >你在里面走远了再回头看，刚才的房子和树都还在原位，不会像做梦一样突然变形或者消失。</strong
+          >
+        </p>
+        <p>
+          官方博客里放出了不少实测演示。输入一张照片，Martel <strong
+            >大约 1 分钟就能生成一个 10 米见方的精细 3D 场景块</strong
+          >，比如草地上的木亭、沙漠小镇里的水塔、山地遗迹中的石屋。在一张雪村街道的照片里，你甚至能分别框出松树后面左边和右边的房子，让它各自生成精细的
+          3D 场景。
+        </p>
+        <p>
+          如果要生成更大的场景，比如整片 <strong>80 米的街区</strong
+          >、沙漠神庙、带家具的整套房子，或者一座城市，它就先搭出整片区域的粗略布局来对齐街道和建筑，再把多个
+          10
+          米细节块拼上去一起细化、消除接缝。它还能顺着城市边缘一块一块向外延展，把世界越扩越大。官方页面上直接放了
+          7 个单图生成的 3D 世界，在浏览器里就能直接交互浏览。
+        </p>
+        <img
+          src="assets/martel-3d.png"
+          loading="lazy"
+          width="2688"
+          height="1512"
+          alt="一图变 3D，和普通 AI 视频有啥区别？"
+        />
+        <h3>二、真正实用的地方，是它能导入软件里直接修改</h3>
+        <p>
+          如果生成出来只能看个热闹，那顶多算个演示玩具。Martel
+          让我觉得最实用的地方，是它从一开始就是奔着<strong>能修改、能落地</strong>去的。
+        </p>
+        <p>
+          <strong>它能直接导出两种格式。</strong>一种是 3D
+          高斯泼溅，用大量半透明粒子保留最真实的原光影；另一种是带 PBR
+          物理材质的三角网格，记录了物体的颜色和粗糙度。这些专业术语不用硬记，看结果就够了：<strong
+            >生成的 3D 世界可以直接导入传统 3D 软件里，随时换打光、重算阴影。</strong
+          >
+        </p>
+        <p>
+          <strong>更方便的是，它还支持用俯视地图来控制布局。</strong
+          >你可以在一张俯视图上标出哪里修马路、哪里盖房子、哪里种树和停车，让它照着生成 3D
+          街景。如果对某个角落不满意，修改一下地图，或者直接在 3D 里挪动、复制某个物体，<strong
+            >模型只会重算你改动的那一小块，周围满意的街景会原封不动保留下来。</strong
+          >
+        </p>
+        <p>
+          平时用 AI 画过图、剪过片的人都懂，最让人头疼的事就是想改一个小细节，结果 AI
+          把整张图全都重新生成了一遍。能精准修改局部又不破坏周围画面，这一点非常实用。
+        </p>
+        <p>
+          顺便补一句技术背景，为了训练出这套能力，团队在底层沿用 Atlas 权重微调了几何、材质、高斯三个约 140
+          亿参数的扩散模型。因为原生 3D 素材稀缺，他们把 3D
+          资产和深度重建数据统一成了体素格式，还合作引入了网游《Pax
+          Dei》里的场景数据，不过不包含任何玩家数据。
+        </p>
+        <img
+          src="assets/martel-features.png"
+          loading="lazy"
+          width="2688"
+          height="1512"
+          alt="Martel 的 3 个实用本事"
+        />
+        <h3>三、作为普通人，看到这类研究该怎么看？</h3>
+        <p>
+          坦白说，我自己以前也不懂 3D
+          建模，看到这种硬核研究，其实不用逼自己去背专业名词，搞明白三件事心里就清楚了。
+        </p>
+        <p>
+          <strong>先看懂大方向。</strong>前阵子 GPT-6.3 Astra 能把图拆成可编辑的 3D 物体，今天 Martel
+          能单图生成可漫游、可换光的 3D 世界，连起来看其实很明显，AI
+          正在一步步走出平面屏幕，往能真正进游戏、进影视、进机器人训练的立体空间走。
+        </p>
+        <p>
+          <strong>再分清研究和成品。</strong>Martel
+          目前还是刚发布的研究成果，虽然官方放了浏览器里的交互演示，但离普通人零门槛拿来批量干活、稳定接单，肯定还需要一段时间打磨。<strong
+            >保持好奇和关注就行，千万别急着给打着世界模型变现旗号的卖课交学费。</strong
+          >
+        </p>
+        <p>
+          <strong>最后，平时可以多积累审美和素材。</strong>以前普通人想把脑海里的画面变成 3D
+          场景，大多卡在不会建模软件上。以后搭骨架、贴材质这些繁琐的基础工作越来越交给 AI
+          了，反而是你想搭什么、构图好不好看更值钱。平时多拍好照片、多留一些喜欢的参考图，等这类工具普及了，上手也会比别人快一步。
+        </p>
+        <p>
+          从前阵子看 GPT-6.3 的 3D 能力，到今天认真看完 Martel 的原文和演示，我最大的感受就是，<strong
+            >以后看照片，可能真的不用只停在屏幕外面了。</strong
+          >
+        </p>
+        <p>
+          <strong
+            >如果是你，拿到这个 1 分钟把照片变成 3D
+            世界的工具，你最想把哪张照片变成可以走进去逛一逛的空间？欢迎在评论区聊聊。</strong
+          >
+        </p>
+        <div class="finish">
+          <a
+            href="https://github.com/Xiamuxuxu/Xiamuxuxu/blob/main/articles/2026-12-23-world-labs-martel/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >在 GitHub 上阅读</a
+          ><button class="dismiss" data-en="Back to writing">返回写作</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="reader" id="ada" aria-labelledby="ada-name">
+      <div class="dialog-head">
+        <strong>夏目派</strong><button autofocus class="dismiss" data-en="Close">关闭</button>
+      </div>
+      <div class="prose" lang="zh-CN">
+        <h2 id="ada-name">
+          OpenAI 放出最强模型 GPT-Ada，却只卖给顶级大厂：AI 正在分化成“贵族版”和“平民版”？
+        </h2>
+        <p class="byline">
+          <strong>夏目派</strong> · 2026 年 12 月 22 日 ·
+          <a
+            href="https://mp.weixin.qq.com/s/KRJ8_WBdv6mWxBDNGSVF0g"
+            target="_blank"
+            rel="noopener noreferrer"
+            >微信原文</a
+          >
+        </p>
+        <p>过去这三年，普通人用 AI 其实占了个大便宜。</p>
+        <p>
+          不管你是身家百亿的大老板，还是刚毕业的打工人，只要花得起每个月 20
+          美元的会员费，大家手里用的都是全人类最聪明的那颗大脑。
+        </p>
+        <p>但今天 OpenAI 刚公布的 GPT-Ada 和 Voyager 计划，<strong>大概率要把这个规矩改了</strong>。</p>
+        <h3>一、GPT-Ada 到底强在哪？</h3>
+        <p>
+          先看名字。Ada 是人类历史上第一位程序员，OpenAI
+          拿她的名字来命名，意思很直白，这东西不是拿来陪你聊天的，是拿来干硬核工程活的。
+        </p>
+        <p>这次 OpenAI 没怎么晒考试分数，直接甩出了一堆干出来的成品。</p>
+        <h4>比如画芯片、造硬件。</h4>
+        <p>
+          给它一份纯文字需求，它自己从头设计出一款 64 位 RISC-V 芯片核心，写完代码，在仿真环境里直接跑通了
+          Linux
+          系统。在专业芯片设计测试里，它的得分是对手的两倍多。除此之外，它还独立设计了一整台笔记本电脑，把主板、电池、散热和外壳全装得严丝合缝，甚至帮马自达把汽车的仿真风阻硬生生降了
+          9.3%。
+        </p>
+        <h4>更夸张的是它帮大厂省电费的本事。</h4>
+        <p>
+          以前公司跑 AI，最肉疼的就是买显卡和交电费。现在让 GPT-Ada
+          去重写底层代码，同样干活，吞吐量直接拉高三成以上。业内算了一笔账，靠它优化底层算子，<strong
+            >能把原本 1 亿美元的硬件账单压到 2800 万美元，直接砍掉 72%</strong
+          >。
+        </p>
+        <p>
+          还有第三方评测机构搞了个挺离谱的实验：放了 200 个 GPT-Ada 分身，花了 73
+          小时，不走常规训练流程，纯靠它自己一个个手调参数，硬是搓出了一个能做数学题、能写代码的 1
+          亿参数小模型。
+        </p>
+        <h4>写软件和控机器人也没落下。</h4>
+        <p>
+          70 个分身一起干活，两天就写出了一套通过率超 98% 的 JavaScript
+          引擎；两周时间，用虚幻引擎做出两款能玩的 3D
+          游戏。接上实体机器人后，遇到没见过的新东西也能自己想办法处理，在弹钢琴测试里，20 分钟就从漏弹 12
+          个音符练到了 59 个音符全对。连宇宙加速膨胀和粒子物理这类前沿科研难题，它也帮物理学家推进了一步。
+        </p>
+        <img
+          src="assets/ada-examples.png"
+          loading="lazy"
+          width="1080"
+          height="608"
+          alt="GPT-Ada 的四个应用示例，芯片设计、3D 游戏、降低成本和钢琴演奏"
+        />
+        <h3>二、为什么普通人有钱也买不到？</h3>
+        <p>看到这儿，估计不少人已经在找 ChatGPT 里怎么切这个模型了。</p>
+        <p><strong>先别找了，普通人根本用不到，短期内连公开价格和上线时间都没有。</strong></p>
+        <p>
+          OpenAI 这次把 GPT-Ada 放进了一个叫 Voyager 的邀请制计划里，首批只对 AMD、Epic Games
+          这种顶级大厂和少数科研机构开放。
+        </p>
+        <p>
+          卖法也彻底变了。据彭博社和外媒透露，OpenAI
+          这次不按字数收小钱了，而是单独谈大合同，<strong>动辄数亿美元起步，甚至打算直接拿客户的收入分成</strong>。
+        </p>
+        <p>
+          说穿了，以前 OpenAI 是卖软件的，20 美元一个月童叟无欺。现在它想当大厂的合伙人：我把最强的 AI
+          给你造芯片、省算力、做研发，你赚了大钱，分我一份。
+        </p>
+        <p>这事一出，海外开发者圈吵翻了天。大家真正不爽的其实不是贵，是双标。</p>
+        <p>
+          OpenAI 发布时照例提了安全考虑，结果网友翻出官方自己公布的安全报告一对比，傻眼了：GPT-Ada
+          的正式安全风险评级，跟普通人花 20 美元就能用的 GPT-6.3 Astra 一模一样。
+        </p>
+        <p>既然风险等级都一样，凭什么一个摆在货架上随便买，另一个就要锁进 VIP 房间？</p>
+        <p>
+          联想到前两天 Anthropic
+          刚因为给下代模型上锁、只留给自己内部用，被全网骂到掀退订潮，这两件事放一块看就很清楚了：
+        </p>
+        <blockquote>
+          顶尖 AI
+          正在悄悄分成两层。大厂拿着“贵族版”去造芯片、砍成本、赚大钱，普通人和小团队，以后大概率只能用慢半拍的“平民版”。
+        </blockquote>
+        <h3>三、普通人现在该怎么办？</h3>
+        <p>
+          说实话，也没必要因为这个就焦虑。分层确实开始了，但普通人手里的牌远没有打完，眼下做好三件事就够了。
+        </p>
+        <h4>第一，别把鸡蛋全放在一家闭源巨头里。</h4>
+        <p>
+          这两年大家也都看出来了，闭源大厂想靠捂盘子垄断，从来捂不了多久。那边 OpenAI 和 Anthropic
+          刚把最强模型藏起来卖天价，这边 DeepSeek、千问、MiniMax 和 Meta
+          还在拼命把开源模型和低价方案往外推。<strong>平时多留一两个顺手的备选工具，谁好用、谁不卡脖子就用谁</strong>。
+        </p>
+        <h4>第二，别被设计芯片这种新闻唬住。</h4>
+        <p>
+          说句实在话，把 1 亿美元显卡账单砍掉 72%、设计 64 位 CPU
+          这些活，本来就是给年营收百亿的科技巨头准备的，跟咱们日常工作压根不沾边。对上班族、自由职业者和小老板来说，把手里现有的工具用透，用来写稿、做图、理数据、省下每天两小时重复活，就已经足够甩开身边大多数人了。
+        </p>
+        <h4>第三，把真正值钱的东西留在自己手里。</h4>
+        <p>
+          你攒下来的提示词、行业经验、客户信任，还有自己整理的资料库，千万别全锁死在某一家平台的封闭功能里。模型随时会涨价、限流、改规矩，<strong
+            >但你对业务的判断力、把需求拆清楚的本事，换到哪个 AI 上都能马上变现</strong
+          >。
+        </p>
+        <img
+          src="assets/ada-tools.png"
+          loading="lazy"
+          width="1080"
+          height="608"
+          alt="普通人破局 3 招，盯紧开源平替、用精现有工具、经验留给自己"
+        />
+        <p>AI 不会永远免费，也不可能永远人人平等。</p>
+        <p>
+          巨头把最贵的新武器收进 VIP
+          室，咱们在门外生气也没用。真正在日常工作里拉开差距的，从来不是谁看了最炸裂的发布会，而是谁先把手里现有的工具用成了真金白银。
+        </p>
+        <blockquote>
+          如果顶级 AI 以后真的只卖给大厂，你更看好开源平替追上来，还是担心普通人和大厂的差距越拉越大？
+        </blockquote>
+        <p>欢迎在评论区聊聊。</p>
+        <div class="finish">
+          <a
+            href="https://github.com/Xiamuxuxu/Xiamuxuxu/blob/main/articles/2026-12-22-gpt-ada/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >在 GitHub 上阅读</a
+          ><button class="dismiss" data-en="Back to writing">返回写作</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="ink-art.js"></script>
+    <script src="ink.js"></script>
+  </body>
+</html>
