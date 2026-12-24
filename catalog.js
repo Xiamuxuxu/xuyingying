@@ -98,7 +98,7 @@ const publishedCatalog = {
     }
   ],
   "profile": {
-    "sha": "625024e5d780c2ee69c9d063f88d22fe77c93f0c",
+    "sha": "fbde3531238d7cf3a965c7a893e0c9075a91ce1e",
     "tree": [
       {
         "path": "articles/2026-12-22-gpt-ada/README.md",
@@ -142,10 +142,29 @@ const publishedCatalog = {
       },
       {
         "path": "articles/2026-12-24-ai-benchmarks/README.md",
-        "sha": "2457c5879d548f5386c1b2f04111216043ffe17d",
+        "sha": "c3df536e0d9c781bbbc5ade84b15803110190062",
         "type": "blob",
-        "title": "每次 AI 发布都自称“第一”？深度拆解刷屏最多的三张成绩单",
-        "external": "https://mp.weixin.qq.com/s/7lz4LjeF8ZoivoUZjnLY4w"
+        "title": "每次 AI 发布都自称“第一”？深度拆解刷屏最多的三张成绩单"
+      },
+      {
+        "path": "articles/2026-12-24-ai-benchmarks/arena-blind-test.png",
+        "sha": "51870dea6859cf0ea3431e567bc8cf851a09f06d",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-24-ai-benchmarks/artificial-analysis.png",
+        "sha": "54c3b7354a4581b8ad1483937fb46949e7c44d82",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-24-ai-benchmarks/benchmark-overview.png",
+        "sha": "54c3b7354a4581b8ad1483937fb46949e7c44d82",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-24-ai-benchmarks/superclue-chinese.png",
+        "sha": "631fabd1133bb1cf33706f9c25b35aacb4caa4dd",
+        "type": "blob"
       }
     ]
   }
