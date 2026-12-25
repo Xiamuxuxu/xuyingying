@@ -98,7 +98,7 @@ const publishedCatalog = {
     }
   ],
   "profile": {
-    "sha": "fbde3531238d7cf3a965c7a893e0c9075a91ce1e",
+    "sha": "ea57e12c6a2a56a40b7eda74347be5154392d7a5",
     "tree": [
       {
         "path": "articles/2026-12-22-gpt-ada/README.md",
@@ -164,6 +164,32 @@ const publishedCatalog = {
       {
         "path": "articles/2026-12-24-ai-benchmarks/superclue-chinese.png",
         "sha": "631fabd1133bb1cf33706f9c25b35aacb4caa4dd",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-25-viral-ai-video-ideas/README.md",
+        "sha": "aded77faa36a57040f2397686b87587c6edf9cd7",
+        "type": "blob",
+        "title": "最近外网刷屏的 4 种 AI 视频玩法，附中文提示词"
+      },
+      {
+        "path": "articles/2026-12-25-viral-ai-video-ideas/four-ai-video-styles.png",
+        "sha": "1a02645238b16d0689d32377f3815be303a4636d",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-25-viral-ai-video-ideas/fruit-love-island-video-cover.jpg",
+        "sha": "a543d9800c17e86cf582634310197ab5d1693047",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-25-viral-ai-video-ideas/pizza-chef-dog-video-cover.jpg",
+        "sha": "42cb7a5ac18b01e8ca2297315e288b867b0c2937",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-25-viral-ai-video-ideas/santa-cctv-video-cover.jpg",
+        "sha": "6a6db1bc81d5aa32c56dbb5b65cb3bdfbaa76109",
         "type": "blob"
       }
     ]
