@@ -98,7 +98,7 @@ const publishedCatalog = {
     }
   ],
   "profile": {
-    "sha": "ea57e12c6a2a56a40b7eda74347be5154392d7a5",
+    "sha": "e7c0b914ad8c311263ca36975aa22c3de87f1bdf",
     "tree": [
       {
         "path": "articles/2026-12-22-gpt-ada/README.md",
@@ -190,6 +190,27 @@ const publishedCatalog = {
       {
         "path": "articles/2026-12-25-viral-ai-video-ideas/santa-cctv-video-cover.jpg",
         "sha": "6a6db1bc81d5aa32c56dbb5b65cb3bdfbaa76109",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-26-model-routing/README.md",
+        "sha": "8681f24b193e509c7576a20642b75ead4aaa9b90",
+        "type": "blob",
+        "title": "大模型路由怎么落地？成熟 AI 产品经理的四步决策框架"
+      },
+      {
+        "path": "articles/2026-12-26-model-routing/model-routing-cover.jpg",
+        "sha": "a41d57b4f8899d8020b9c20cbc97e2e7bc8040f1",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-26-model-routing/p95-tail-latency.jpg",
+        "sha": "35a0c09910c5ad569f88b2e396c4f322d718eb2a",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-26-model-routing/prefix-cache-path.jpg",
+        "sha": "8c94e8416144db22e6f1ffdb9b0ba27dfe2f643c",
         "type": "blob"
       }
     ]
