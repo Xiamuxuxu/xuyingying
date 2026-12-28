@@ -98,7 +98,7 @@ const publishedCatalog = {
     }
   ],
   "profile": {
-    "sha": "e7c0b914ad8c311263ca36975aa22c3de87f1bdf",
+    "sha": "3db3f90f1223a997242b3b32c009a3aa291b0631",
     "tree": [
       {
         "path": "articles/2026-12-22-gpt-ada/README.md",
@@ -211,6 +211,27 @@ const publishedCatalog = {
       {
         "path": "articles/2026-12-26-model-routing/prefix-cache-path.jpg",
         "sha": "8c94e8416144db22e6f1ffdb9b0ba27dfe2f643c",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-28-excel-eval-set/README.md",
+        "sha": "c66352bcb1b1b55f5036983509623a656cc0aa61",
+        "type": "blob",
+        "title": "别再把 Excel 题库当评测集了：拆解 AI 产品真正能落地的“考卷”与“考场”"
+      },
+      {
+        "path": "articles/2026-12-28-excel-eval-set/allergy-history-comparison.png",
+        "sha": "b92fd8afcf528fc2b592d3bf48c000b155ddba58",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-28-excel-eval-set/excel-vs-eval-system.png",
+        "sha": "bb66067f79139d0c58efd34ab9ac6347226046c0",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-28-excel-eval-set/three-layer-scoring.png",
+        "sha": "0c48c20a21aec8073457e5ad3933366f87948d4a",
         "type": "blob"
       }
     ]
