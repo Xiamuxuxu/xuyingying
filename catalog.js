@@ -98,7 +98,7 @@ const publishedCatalog = {
     }
   ],
   "profile": {
-    "sha": "3db3f90f1223a997242b3b32c009a3aa291b0631",
+    "sha": "1975d1626829a2c6a30bd995a3578921781f12ec",
     "tree": [
       {
         "path": "articles/2026-12-22-gpt-ada/README.md",
@@ -232,6 +232,22 @@ const publishedCatalog = {
       {
         "path": "articles/2026-12-28-excel-eval-set/three-layer-scoring.png",
         "sha": "0c48c20a21aec8073457e5ad3933366f87948d4a",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-29-ai-fallback-error-cost/README.md",
+        "sha": "8ee890eaed1e30d021cd2d761d4de6db6fbea720",
+        "type": "blob",
+        "title": "AI 产品做兜底，本质上是在给“错误”定价"
+      },
+      {
+        "path": "articles/2026-12-29-ai-fallback-error-cost/ai-fallback-tracking-loop.png",
+        "sha": "337162aa689e597b419b478c7d14a0ade914b016",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2026-12-29-ai-fallback-error-cost/traditional-software-vs-ai-fallback.png",
+        "sha": "4c9c2db0f8d5e3a0db21468953b324acefd77bcb",
         "type": "blob"
       }
     ]
