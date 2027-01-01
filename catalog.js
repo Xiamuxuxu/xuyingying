@@ -98,7 +98,7 @@ const publishedCatalog = {
     }
   ],
   "profile": {
-    "sha": "1975d1626829a2c6a30bd995a3578921781f12ec",
+    "sha": "b99ff892a7481e428f98298e671aea2e22ee3478",
     "tree": [
       {
         "path": "articles/2026-12-22-gpt-ada/README.md",
@@ -248,6 +248,27 @@ const publishedCatalog = {
       {
         "path": "articles/2026-12-29-ai-fallback-error-cost/traditional-software-vs-ai-fallback.png",
         "sha": "4c9c2db0f8d5e3a0db21468953b324acefd77bcb",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2027-01-02-qwen-audio-4/README.md",
+        "sha": "f9ad48dc840c8976aa49d8d20b4b66d655c6b538",
+        "type": "blob",
+        "title": "跟 AI 说话这件事，终于不用再像用对讲机了"
+      },
+      {
+        "path": "articles/2027-01-02-qwen-audio-4/bidirectional-natural-conversation.jpg",
+        "sha": "3ef73d16f49b31feb6296c40070cf46d9d38dec0",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2027-01-02-qwen-audio-4/qwen-audio-waveform-cover.jpg",
+        "sha": "4c6157361c9a01bf7631046f05ec688b49a01927",
+        "type": "blob"
+      },
+      {
+        "path": "articles/2027-01-02-qwen-audio-4/visual-and-audio-coordination.jpg",
+        "sha": "2dd4fe092a68c8a30df065725b586f83f834f69e",
         "type": "blob"
       }
     ]
